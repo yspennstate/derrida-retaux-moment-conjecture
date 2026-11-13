@@ -1,0 +1,718 @@
+\documentclass[11pt]{amsart}
+\renewcommand{\bfdefault}{m}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\Urlmuskip=0mu plus 0.2mu\relax
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{remark}{Remark}{Remarks}
+\numberwithin{equation}{section}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Mr}{M_r(m)}
+\title{Survival and moments in critical Derrida--Retaux recursions}
+\author{Yitzchak Shmalo}
+\address{The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\date{November 2026}
+\subjclass[2020]{60J80, 60E05, 82B44}
+\keywords{Derrida--Retaux recursion, criticality, survival probability, conditional moments}
+\hypersetup{pdftitle={Survival and moments in critical Derrida-Retaux recursions},pdfauthor={Yitzchak Shmalo}}
+
+\begin{document}
+\begin{abstract}
+For the integer-valued Derrida--Retaux recursion $(X_n)$ with fixed offspring number
+$m\ge2$ and survival probability $q_n=\PP(X_n>0)$, we prove that an asymptotic $q_n\sim A n^{-b}$, with $A>0$
+and $b>1$, implies a geometric conditional limit and convergence of every
+positive conditional moment. A uniform geometric tail estimate also gives
+convergence of conditional exponential moments below $m$. In the critical
+setting, the survival prediction of Chen, Derrida, Hu, Lifshits and Shi is
+therefore equivalent to both their first-moment prediction and their full
+positive-moment prediction. A corollary of a sparse critical law constructed
+in a separate paper is that the moment predictions fail simultaneously for
+every positive order under criticality alone. The source authors explicitly
+raise additional integrability; the conjecture with a finite third tilted
+moment remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Fix an integer $m\ge2$. For a random variable $X_0$ taking values in
+$\ZZ_+=\{0,1,2,\ldots\}$, define the laws of $X_n$, $n\ge0$, by
+\begin{equation}\label{eq:rec}
+ X_{n+1}\overset{d}{=}
+ \bigl(X_n^{(1)}+\cdots+X_n^{(m)}-1\bigr)^+,
+\end{equation}
+where $x^+=\max\{x,0\}$ and $X_n^{(1)},\ldots,X_n^{(m)}$ are independent
+copies of $X_n$. This recursion appears in the spin-glass work of Collet,
+Eckmann, Glaser and Martin~\cite{CEGM} and in the depinning model of Derrida
+and Retaux~\cite{DR}. We write
+\[
+ q_n=\PP(X_n>0),\qquad \mu_n=\EE[X_n],\qquad G_n(s)=\EE[s^{X_n}]
+\]
+whenever the indicated expectation is finite. At $s=0$ we use $0^0=1$,
+so $G_n(0)=\PP(X_n=0)$. The initial law is called critical when
+\begin{equation}\label{eq:crit}
+ (m-1)\EE[X_0m^{X_0}]=\EE[m^{X_0}]<\infty.
+\end{equation}
+We exclude almost surely constant initial laws when discussing criticality,
+as in Chen, Derrida, Hu, Lifshits and Shi~\cite{CDHLS}. For example,
+$m=2$, $X_0\equiv1$ satisfies \eqref{eq:crit} and gives $X_n\equiv1$.
+
+The conjectures in~\cite{CDHLS} concern the decay of $q_n$, the conditional
+law given survival, and the ordinary moments. Their formulation includes a
+remark that further integrability may be needed. The finite-third-tilted-moment
+version, with
+\begin{equation}\label{eq:third}
+ \EE[X_0^3m^{X_0}]<\infty,
+\end{equation}
+remains open. Here a tilted moment of order $r>0$ means
+$\EE[X_0^r m^{X_0}]$, whereas an ordinary moment means $\EE[X_n^r]$.
+The distinction matters: \eqref{eq:crit} gives all ordinary moments at each
+finite time but need not give \eqref{eq:third}.
+
+\subsection{The conjectures and the integrability qualification}
+All page and conjecture numbers in this paragraph refer to
+arXiv:1705.04787v2~\cite{CDHLS}. For positive sequences we write
+$a_n\sim b_n$ when $a_n/b_n\to1$. Under \eqref{eq:crit}, Conjecture~1
+(p.~3) predicts
+\begin{equation}\label{eq:survival}
+ q_n\sim \frac{4}{(m-1)^2n^2}.
+\end{equation}
+Conjecture~2 (p.~4) predicts
+\begin{equation}\label{eq:conditional}
+ \Law(X_n\mid X_n>0)\ \Longrightarrow\ \pi,
+ \qquad \pi(\{k\})=(m-1)m^{-k}\quad(k\ge1),
+\end{equation}
+where $\Law$ denotes probability law and $\Longrightarrow$ denotes weak
+convergence. Conjecture~3 (p.~4) predicts
+\begin{equation}\label{eq:meanprediction}
+ \mu_n\sim \frac{4m}{(m-1)^3n^2}
+\end{equation}
+and, more generally, for every real $r>0$,
+\begin{equation}\label{eq:momentprediction}
+ \EE[X_n^r]\sim\frac{c(r,m)}{n^2},
+ \qquad c(r,m)=\frac4{m-1}\sum_{k=1}^{\infty}k^r m^{-k}.
+\end{equation}
+Conjecture~4 (p.~4) predicts
+\begin{align}
+ G_n(s)-1&\sim \frac{4m}{(m-1)^2}\frac{s-1}{m-s}\frac1{n^2},
+ &&0<s<m,\ s\ne1,\label{eq:gfinside}\\
+ G_n(m)-1&\sim\frac{2}{(m-1)n}.\label{eq:gfendpoint}
+\end{align}
+Immediately after Conjecture~4, on p.~4, the authors explicitly suggest
+additional integrability, giving \eqref{eq:third} as an example. Chen, Hu
+and Shi~\cite[pp.~3--4]{CHSpre} describe \eqref{eq:third} as the expected
+regime for the constants in \eqref{eq:survival} and
+\eqref{eq:meanprediction}; see also their published paper~\cite{CHS}.
+These are expectations about the appropriate regime, rather than a theorem
+that every critical law with infinite third tilted moment violates those
+constants.
+
+\subsection{Results in the critical case}
+The criticality criterion is due to Collet, Eckmann, Glaser and
+Martin~\cite{CEGM}; we use its formulation in~\cite[Theorem~1]{CDHLS}.
+Under \eqref{eq:crit}, \cite[Theorem~2, p.~3]{CDHLS} gives $G_n(m)\to1$.
+Under \eqref{eq:third}, \cite[Theorem~3, p.~5]{CDHLS} bounds
+$G_n(m)-1$ above and below by positive multiples of $1/n$.
+Under \eqref{eq:crit} and \eqref{eq:third}, Propositions~4 and~5 of the same paper (pp.~22--24) give positive finite
+lower and upper bounds on the harmonic averages of $n^2q_n$ and
+$n^2\mu_n$. For a sequence $(a_n)$, the harmonic averages here are
+$(\log N)^{-1}\sum_{n=1}^N a_n/n$, $N\ge2$; they do not give the
+pointwise asymptotics \eqref{eq:survival} or \eqref{eq:meanprediction}.
+
+Chen, Hu and Shi~\cite[Theorem~1.2]{CHSpre} prove
+\begin{equation}\label{eq:knownrate}
+ q_n=n^{-2+o(1)},\qquad \mu_n=n^{-2+o(1)}
+\end{equation}
+when \eqref{eq:crit} holds and $\EE[t^{X_0}]<\infty$ for some $t>m$;
+the result appears in~\cite{CHS}. For critical laws with
+$\PP(X_0=k)\sim c_0m^{-k}k^{-\alpha}$, where $c_0>0$ and
+$2<\alpha<4$, Chen and Shi~\cite[Theorem~1.1]{CS} prove
+\begin{equation}\label{eq:stable}
+ C_1n^{\alpha-2}\le
+ \prod_{j=0}^{n-1}G_j(m)^{m-1}\le C_2n^{\alpha-2}\qquad(n\ge1)
+\end{equation}
+for constants $0<C_1\le C_2<\infty$. This is a product estimate for
+tilted generating functions. Near the critical point, Chen, Dagard,
+Derrida, Hu, Lifshits and Shi~\cite[Theorems~1.1--1.2]{CDDHLS} establish
+the essential-singularity exponent $1/2$ for the free energy under the
+third tilted moment and exponent $1/(\alpha-2)$ for tilted power tails.
+Those results concern a varying initial mixing parameter. For a solvable
+continuous-time family, Hu, Mallein and Pain~\cite[Theorem~1.9(iii)]{HMP}
+prove a mean asymptotic $2/t^2$ and a conditional exponential limit. The
+time parameter and state space in that result differ from those in
+\eqref{eq:rec}.
+
+Two separate papers give counterexamples to \eqref{eq:survival} under
+\eqref{eq:crit} alone. Shmalo~\cite[Theorem~1.1]{Heavy} treats $m=2$
+and a critical law with $\PP(X_0=k)=c2^{-k}k^{-3}$ for $k\ge2$,
+where $c>0$ is its normalization constant, and proves
+$\liminf_n n^2q_n\le3/2$. Shmalo~\cite[Theorem~1.1]{Sparse} constructs,
+for every $m\ge2$, a nonconstant critical law satisfying
+\begin{equation}\label{eq:sparseinput}
+ \limsup_{n\to\infty}n^2q_n=\infty.
+\end{equation}
+We use the latter result for a moment consequence below; its construction
+and survival estimate belong to~\cite{Sparse}.
+
+\subsection{The reduction and its consequence}
+The following theorem is a conditional statement for \eqref{eq:rec};
+criticality is not an additional hypothesis. Define
+\begin{equation}\label{eq:Mr}
+ \Mr=(m-1)\sum_{k=1}^{\infty}k^r m^{-k}\quad(r>0).
+\end{equation}
+This is the $r$th moment of $\pi$ in \eqref{eq:conditional}; in particular
+$M_1(m)=m/(m-1)$.
+
+\begin{theorem}\label{thm:reduction}
+Suppose the survival probabilities of \eqref{eq:rec} satisfy
+\begin{equation}\label{eq:power}
+ q_n\sim A n^{-b}\qquad\text{for some } A>0\text{ and }b>1.
+\end{equation}
+Then $\Law(X_n\mid X_n>0)$ converges to $\pi$ in total variation and,
+for every real $r>0$,
+\begin{equation}\label{eq:momentlimit}
+ \frac{\EE[X_n^r]}{q_n}\longrightarrow\Mr.
+\end{equation}
+For every $s$ with $1<s<m$,
+\begin{equation}\label{eq:explimit}
+ \EE[s^{X_n}\mid X_n>0]\longrightarrow\frac{(m-1)s}{m-s}.
+\end{equation}
+\end{theorem}
+
+The proof uses elementary probability identities and a path estimate on
+the finite $m$-ary tree. The path estimate bounds the whole conditional
+tail uniformly in $n$, so that weak convergence can be passed to
+unbounded moments. In~\cite[Section~6, pp.~13--15]{CDHLS}, the geometric
+law and its generating function describe the conjectured conditional
+limit. The implication from \eqref{eq:survival} to
+\eqref{eq:meanprediction} is already proved there using Lemmas~4--5
+(pp.~14--15). \Cref{thm:reduction} supplies the conditional convergence
+and uniform tail bound directly from the survival asymptotic, and hence
+gives all positive moments without a separate conditional-convergence
+assumption.
+
+\begin{theorem}\label{thm:equivalence}
+For a nonconstant initial law satisfying \eqref{eq:crit}, the following
+statements are equivalent:
+\begin{enumerate}
+ \renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+ \item the survival asymptotic \eqref{eq:survival};
+ \item the first-moment asymptotic \eqref{eq:meanprediction};
+ \item the asymptotics \eqref{eq:momentprediction} for every real $r>0$.
+\end{enumerate}
+Each implies \eqref{eq:conditional} and \eqref{eq:gfinside}. In this
+critical setting, \eqref{eq:conditional} is equivalent to
+$q_{n+1}/q_n\to1$.
+\end{theorem}
+
+The last equivalence identifies the role of Conjecture~2: it concerns a
+ratio limit for survival rather than a specified normalization or decay
+constant. We do not assert that Conjecture~2 implies
+\eqref{eq:survival}. Nor does \cref{thm:equivalence} assert equivalence
+with a single prescribed moment of order $r\ne1$.
+
+\begin{corollary}\label{cor:failure}
+For every integer $m\ge2$, there is a nonconstant law satisfying
+\eqref{eq:crit} for which all ordinary positive moments are finite at
+each finite time and
+\begin{equation}\label{eq:failure}
+ \limsup_{n\to\infty}n^2\EE[X_n^r]=\infty
+ \qquad\text{for every real }r>0.
+\end{equation}
+The divergence occurs along one subsequence for all $r>0$.
+\end{corollary}
+
+Thus the asymptotics in Conjecture~3 do not follow from the displayed
+criticality condition alone.
+
+\section{Preliminaries}\label{sec:prelim}
+We use the tree realization of \eqref{eq:rec}. At the leaves of a complete
+$m$-ary tree of depth $t$, put independent variables with law $X_n$.
+At each vertex above the leaves, add the $m$ child values, subtract one,
+and take the positive part. A vertex $i$ levels above the leaves has law
+$X_{n+i}$; in particular, the root has law $X_{n+t}$.
+
+Write
+\[
+ p_{n,k}=\PP(X_n=k)\quad(k\ge0),\qquad
+ T_n(k)=\PP(X_n\ge k)\quad(k\ge1).
+\]
+Thus $q_n=T_n(1)=1-p_{n,0}$. When $q_n>0$, put
+$\nu_n=\Law(X_n\mid X_n>0)$, so $\nu_n(\{k\})=p_{n,k}/q_n$
+for $k\ge1$. For two laws $\nu,\eta$ on the positive integers, their
+total variation distance is
+\[
+ d_{\mathrm{TV}}(\nu,\eta)=\frac12
+ \sum_{k\ge1}|\nu(\{k\})-\eta(\{k\})|.
+\]
+If $q_n>0$, the event that all $m$ children are positive gives
+$q_{n+1}\ge q_n^m>0$. Under \eqref{eq:crit}, $q_0>0$, since the law
+concentrated at zero does not satisfy that equality. Hence every $\nu_n$
+is defined in the critical setting.
+
+\begin{lemma}\label{lem:identities}
+For $s>0$, whenever $G_n(s)<\infty$,
+\begin{equation}\label{eq:gfrec}
+ G_{n+1}(s)=\frac{G_n(s)^m}{s}
+              +\left(1-\frac1s\right)(1-q_n)^m.
+\end{equation}
+If $\EE[X_0]<\infty$, every $\mu_n$ is finite and
+\begin{equation}\label{eq:meanrec}
+ \mu_{n+1}=m\mu_n-1+(1-q_n)^m.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $S=X_n^{(1)}+\cdots+X_n^{(m)}$. On $\{S\ge1\}$,
+$s^{(S-1)^+}=s^{S-1}$, while on $\{S=0\}$ the difference between these
+two quantities is $1-s^{-1}$. Independence gives
+$\EE[s^S]=G_n(s)^m$ and $\PP(S=0)=(1-q_n)^m$, proving
+\eqref{eq:gfrec}. Also $X_{n+1}\le S$, which propagates a finite mean.
+Writing $\ind_E$ for the indicator of an event $E$, the integer identity $(S-1)^+=S-1+\ind_{\{S=0\}}$ proves
+\eqref{eq:meanrec}. This is the identity in
+\cite[Lemma~4, p.~14]{CDHLS}.
+\end{proof}
+
+If $G_0(m)<\infty$, then $G_{n+1}(m)\le G_n(m)^m$, so $G_n(m)$
+is finite at every finite time. For every fixed $r>0$ there is a finite
+constant $K_{r,m}$ with $x^r\le K_{r,m}m^x$ for $x\in\ZZ_+$.
+This proves the finite-time moment assertion used in
+\cref{cor:failure}. Under \eqref{eq:crit}, the theorem
+$G_n(m)\to1$ cited above also yields
+\begin{equation}\label{eq:qzero}
+ (m-1)q_n\le G_n(m)-1\longrightarrow0.
+\end{equation}
+
+\section{The conditional reduction}\label{sec:reduction}
+We separate two facts. Slow variation from one time to the next identifies
+the limiting masses. Summability of survival, together with control of
+all future survival probabilities, bounds the conditional tails.
+
+\subsection{A path bound}
+\begin{lemma}\label{lem:path}
+For integers $n,t\ge0$,
+\begin{equation}\label{eq:path}
+ q_{n+t}\ge m^t T_n(t+1)
+       \prod_{i=n}^{n+t-1}p_{i,0}^{m-1}.
+\end{equation}
+The product for $t=0$ is one.
+\end{lemma}
+\begin{proof}
+Use the depth-$t$ tree with leaf law $X_n$. For a fixed leaf $v$, let
+$E_v$ be the event that its value is at least $t+1$ and that the root
+value of every sibling subtree along its path to the root is zero.
+At height $i$ above the leaves, the $m-1$ sibling roots have law
+$X_{n+i}$. Their underlying leaf sets are disjoint from each other,
+from the selected leaf, and from the sibling subtrees at other heights.
+Consequently
+\[
+ \PP(E_v)=T_n(t+1)\prod_{i=n}^{n+t-1}p_{i,0}^{m-1}.
+\]
+On $E_v$, the selected value loses exactly one at each step along the
+path. It stays positive, including at the root.
+
+The events $E_v$ for distinct leaves are disjoint. Indeed, take two
+leaves $v,w$ and their lowest common ancestor. The child subtree of
+this ancestor containing $w$ has zero root value on $E_v$, but has
+positive root value on $E_w$. Thus $E_v\cap E_w$ is empty. There are
+$m^t$ leaves, and all the events imply survival at the root. Summing
+their probabilities gives \eqref{eq:path}. For $t=0$, both sides equal
+$q_n$.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+Suppose that, for some integer $N\ge0$,
+\[
+ \sum_{i=N}^{\infty}q_i<\infty,\qquad q_i<1\quad(i\ge N).
+\]
+Then there is a finite constant $B_N$ such that
+\begin{equation}\label{eq:tail}
+ T_n(k)\le B_Nm^{-(k-1)}q_{n+k-1}
+ \qquad(n\ge N,\ k\ge1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The product
+\[
+ P_N=\prod_{i=N}^{\infty}(1-q_i)^{m-1}
+\]
+is positive. To see this, take an integer $N'\ge N$ such that
+$q_i\le1/2$ for $i\ge N'$ and use
+$-\log(1-q_i)\le2q_i$ there. The remaining factors are finitely many
+positive numbers. Every finite product over a consecutive set of indices
+in $[N,\infty)$ is at least $P_N$. Put $t=k-1$ in \eqref{eq:path}
+and divide by this positive product. This gives \eqref{eq:tail} with
+$B_N=P_N^{-1}$.
+\end{proof}
+
+Only the eventual zero atoms need to be positive in this argument.
+No monotonicity of $(q_n)$ is assumed in \cref{lem:path,cor:tail}.
+
+\subsection{Identification of the conditional law}
+\begin{lemma}\label{lem:geometric}
+Suppose $q_n>0$ eventually, $q_n\to0$, and $q_{n+1}/q_n\to1$.
+Then, for every integer $k\ge1$,
+\begin{equation}\label{eq:masslimit}
+ \frac{p_{n,k}}{q_n}\longrightarrow(m-1)m^{-k},
+\end{equation}
+and $d_{\mathrm{TV}}(\nu_n,\pi)\to0$.
+\end{lemma}
+\begin{proof}
+The next value is zero exactly when the child sum is zero or one.
+Thus
+\begin{equation}\label{eq:qrec}
+ q_{n+1}=1-(1-q_n)^m-mp_{n,1}(1-q_n)^{m-1}.
+\end{equation}
+Since $1-(1-q_n)^m=mq_n+O(q_n^2)$, division by $q_n$ gives
+\[
+ \frac{p_{n,1}}{q_n}
+ =\frac{[1-(1-q_n)^m]/q_n-q_{n+1}/q_n}
+        {m(1-q_n)^{m-1}}
+ \longrightarrow\frac{m-1}{m}.
+\]
+For $k\ge1$, split the event that the next value is $k$ according to
+whether exactly one or at least two children are positive. This yields
+\begin{equation}\label{eq:prec}
+ p_{n+1,k}=m(1-q_n)^{m-1}p_{n,k+1}+R_{n,k},
+ \qquad 0\le R_{n,k}\le\binom m2 q_n^2.
+\end{equation}
+The upper bound follows by taking the union over pairs of positive
+children and is uniform in $k$. If \eqref{eq:masslimit} holds at $k$,
+then
+\[
+ \frac{p_{n+1,k}}{q_n}
+ =\frac{p_{n+1,k}}{q_{n+1}}\frac{q_{n+1}}{q_n}
+ \longrightarrow(m-1)m^{-k}.
+\]
+Divide \eqref{eq:prec} by $q_n$ to obtain the limit at $k+1$.
+Induction proves \eqref{eq:masslimit} for all $k\ge1$.
+
+The limiting masses sum to one, since
+$\sum_{k\ge1}(m-1)m^{-k}=1$. For an integer $K\ge1$, the sum of
+absolute differences over $1\le k\le K$ tends to zero. The sum over
+$k>K$ is at most
+$\nu_n(\{K+1,K+2,\ldots\})+\pi(\{K+1,K+2,\ldots\})$.
+Its limit superior is at most twice the latter $\pi$-tail. Letting
+$K\to\infty$ proves total variation convergence.
+\end{proof}
+
+\begin{proposition}\label{prop:ratio}
+Suppose $q_n>0$ eventually and $q_n\to0$. Then weak convergence of
+$\nu_n$ to $\pi$ is equivalent to the ratio limit $q_{n+1}/q_n\to1$.
+\end{proposition}
+\begin{proof}
+One direction is \cref{lem:geometric}. Conversely, weak convergence
+on the positive integers gives $p_{n,1}/q_n\to\pi(\{1\})=(m-1)/m$.
+Divide \eqref{eq:qrec} by $q_n$ to get
+\[
+ \frac{q_{n+1}}{q_n}
+ =\frac{1-(1-q_n)^m}{q_n}
+  -m\frac{p_{n,1}}{q_n}(1-q_n)^{m-1}
+ \longrightarrow m-(m-1)=1.
+\]
+\end{proof}
+
+\subsection{Uniform tails and unbounded moments}
+\begin{proof}[Proof of \cref{thm:reduction}]
+Assumption \eqref{eq:power} implies all the hypotheses of
+\cref{lem:geometric}. Hence the conditional laws converge in total
+variation to $\pi$. To prove moment convergence, choose an integer
+$N\ge1$ such that $q_n<1$ and
+\[
+ \frac A2 n^{-b}\le q_n\le 2A n^{-b}\qquad(n\ge N).
+\]
+The condition $b>1$ implies $\sum_{n\ge N}q_n<\infty$. Moreover,
+for every $n\ge N$ and every integer $t\ge0$,
+\begin{equation}\label{eq:future}
+ \frac{q_{n+t}}{q_n}\le4\left(\frac n{n+t}\right)^b\le4.
+\end{equation}
+Apply \cref{cor:tail} and divide by $q_n$. Uniformly in $n\ge N$
+and $k\ge1$,
+\begin{equation}\label{eq:uniform}
+ \nu_n(\{k,k+1,\ldots\})
+ \le4B_Nm^{-(k-1)}.
+\end{equation}
+In particular the same bound holds for $\nu_n(\{k\})$.
+
+For every fixed real $r>0$,
+\begin{equation}\label{eq:UI}
+ \sup_{n\ge N}\EE[X_n^r\ind_{\{X_n>K\}}\mid X_n>0]
+ \le4B_N\sum_{k>K}k^r m^{-(k-1)}\longrightarrow0
+ \quad(K\to\infty).
+\end{equation}
+The series converges because a geometric factor dominates any fixed
+power. Thus the conditional $r$th powers are uniformly integrable,
+including for $0<r<1$. Applying dominated convergence to the series
+\[
+ \frac{\EE[X_n^r]}{q_n}
+ =\sum_{k\ge1}k^r\nu_n(\{k\})
+\]
+and using \eqref{eq:masslimit} proves \eqref{eq:momentlimit}.
+
+If $1<s<m$, the majorant
+$4B_N\sum_{k\ge1}s^k m^{-(k-1)}$ is also finite. Dominated
+convergence gives
+\[
+ \EE[s^{X_n}\mid X_n>0]
+ \longrightarrow(m-1)\sum_{k\ge1}(s/m)^k
+ =\frac{(m-1)s}{m-s},
+\]
+which proves \eqref{eq:explimit}.
+\end{proof}
+
+The uniformity in \eqref{eq:future} is over all future times $n+t$.
+A one-step ratio limit identifies the conditional masses through
+\cref{lem:geometric}, but by itself does not provide that uniformity.
+For $0<s\le1$, convergence of the conditional generating functions
+follows directly from total variation convergence, since $k\mapsto s^k$
+is bounded. Thus the conditional generating-function limit holds for
+every $0<s<m$.
+
+\subsection{Equivalence of the critical predictions}
+\begin{proof}[Proof of \cref{thm:equivalence}]
+Apply \cref{thm:reduction} with $A=4/(m-1)^2$ and $b=2$.
+For every $r>0$ this gives
+\[
+ n^2\EE[X_n^r]\longrightarrow
+ \frac4{(m-1)^2}\Mr
+ =\frac4{m-1}\sum_{k\ge1}k^r m^{-k}=c(r,m).
+\]
+Hence (i) implies (iii), which implies (ii) by taking $r=1$.
+
+For (ii) implies (i), write $D=4m/(m-1)^3$ and suppose
+$\mu_n\sim Dn^{-2}$. Then $\mu_{n+1}/\mu_n\to1$, and
+\cref{lem:identities} gives
+\begin{equation}\label{eq:converse}
+ 1-(1-q_n)^m=m\mu_n-\mu_{n+1}
+ \sim (m-1)Dn^{-2}.
+\end{equation}
+The left-hand side tends to zero, which implies $q_n\to0$.
+It is then asymptotic to $mq_n$, and therefore
+\[
+ q_n\sim\frac{(m-1)D}{m}n^{-2}
+ =\frac4{(m-1)^2}n^{-2}.
+\]
+This proves the equivalence of (i)--(iii).
+
+Each statement now implies the conditional limit by
+\cref{thm:reduction}. For $0<s<m$, use the generating-function limit
+just proved and the exact identity
+\[
+ G_n(s)-1=q_n\bigl(\EE[s^{X_n}\mid X_n>0]-1\bigr).
+\]
+The expression in parentheses tends to
+\[
+ \frac{(m-1)s}{m-s}-1=\frac{m(s-1)}{m-s}.
+\]
+For $s\ne1$, multiplication by \eqref{eq:survival} gives
+\eqref{eq:gfinside}. Finally, under criticality, \eqref{eq:qzero}
+and positivity of $q_n$ allow the application of \cref{prop:ratio}.
+\end{proof}
+
+\section{A corollary under criticality alone}\label{sec:counterexample}
+The moment consequence of the sparse law uses no conditional limit.
+For every $x\in\ZZ_+$ and every real $r>0$,
+\begin{equation}\label{eq:elementary}
+ x^r\ge\ind_{\{x>0\}}.
+\end{equation}
+This inequality applies to noninteger as well as integer orders $r$.
+
+\begin{proof}[Proof of \cref{cor:failure}]
+Fix $m\ge2$ and take the nonconstant critical initial law in
+\cite[Theorem~1.1]{Sparse}. It satisfies \eqref{eq:sparseinput}.
+Choose a strictly increasing sequence of integers $(n_j)_{j\ge1}$
+such that $n_j^2q_{n_j}\to\infty$. The sequence depends only on the
+survival probabilities, not on $r$. By \eqref{eq:elementary},
+\[
+ n_j^2\EE[X_{n_j}^r]\ge n_j^2q_{n_j}\longrightarrow\infty
+ \qquad\text{for every }r>0.
+\]
+This gives \eqref{eq:failure} along the same sequence for all positive
+orders. Criticality gives $G_0(m)<\infty$, so the finite-time moment
+argument following \cref{lem:identities} applies.
+\end{proof}
+
+Every $c(r,m)$ in \eqref{eq:momentprediction} is positive and finite.
+Thus \cref{cor:failure} contradicts each proposed moment asymptotic
+for that one law, and also rules out an eventual bound
+$\EE[X_n^r]\le K n^{-2}$ for any fixed finite $K$. This consequence
+uses the unbounded survival subsequence in~\cite{Sparse}. The liminf
+upper bound in~\cite{Heavy}, although it already contradicts the
+bare-critical survival constant, does not yield the same conclusion by
+\eqref{eq:elementary}: an upper bound on a survival liminf cannot give
+a lower bound forcing moment divergence.
+
+The sparse law has infinite third tilted moment, as stated more precisely
+in~\cite[Theorem~1.1]{Sparse}. It therefore does not settle the problem
+with \eqref{eq:third}. The issue is insufficiency of criticality alone,
+in accordance with the integrability qualification following the source
+conjectures.
+
+\section{Remarks and open questions}\label{sec:remarks}
+\subsection{The finite third tilted moment}
+Under \eqref{eq:crit} and \eqref{eq:third}, the remaining question is
+whether \eqref{eq:survival} holds. By \cref{thm:equivalence}, this is
+equivalent to \eqref{eq:meanprediction} and to the collection of
+asymptotics \eqref{eq:momentprediction}. The reduction needs no further
+integrability once survival has the asserted asymptotic. It does not
+prove that premise. The rate \eqref{eq:knownrate} under a stronger
+exponential-moment assumption, and the harmonic-average bounds under
+\eqref{eq:third}, leave the exact constants open.
+
+The third tilted moment is an expected integrability regime for this
+prediction, not a proved necessary condition on every individual law.
+In particular, a counterexample with infinite third tilted moment proves
+that a hypothesis cannot simply be omitted; it does not characterize all
+initial laws having the predicted constant.
+
+\subsection{Survival limits for heavy tails}
+For a critical tilted power tail $\PP(X_0=k)\sim c_0m^{-k}k^{-\alpha}$,
+$2<\alpha<4$, the product estimate \eqref{eq:stable} does not by itself
+assert that $n^2q_n$ converges. The results in~\cite{Heavy,Sparse}
+constrain possible survival limits without proving their existence for
+these power tails. Existence of such a limit remains an open question.
+If a law of this type satisfies $q_n\sim A n^{-2}$ for a finite $A>0$,
+\cref{thm:reduction} gives, for every $r>0$,
+\[
+ \EE[X_n^r]\sim A\Mr\,n^{-2},
+\]
+with the same conditional geometric law as in \eqref{eq:conditional}.
+Thus the proposed geometric shape and a different survival constant are
+compatible. Establishing the constant and existence of the survival
+limit are separate from this conditional implication.
+
+\subsection{The endpoint of exponential-moment convergence}
+The restriction $s<m$ in \eqref{eq:explimit} is substantive. The
+geometric law $\pi$ has infinite exponential moment at $s=m$, since
+$\sum_{k\ge1}m^k\pi(\{k\})=\infty$. Indeed, conditional weak
+convergence to $\pi$ implies
+\[
+ \liminf_{n\to\infty}\EE[m^{X_n}\mid X_n>0]
+ \ge\sum_{k=1}^K m^k\pi(\{k\})=(m-1)K
+\]
+for every integer $K\ge1$. Letting $K\to\infty$ shows divergence.
+Under \eqref{eq:third}, if \eqref{eq:survival} holds, the bounds of
+\cite[Theorem~3]{CDHLS} and
+\[
+ \EE[m^{X_n}\mid X_n>0]=1+\frac{G_n(m)-1}{q_n}
+\]
+even bound this conditional expectation above and below by positive
+multiples of $n$ for all sufficiently large $n$. Consequently the
+below-$m$ conditional convergence does not extend to a finite limit at
+$m$. The endpoint prediction \eqref{eq:gfendpoint} is a separate part
+of Conjecture~4.
+
+\section*{Acknowledgements and funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation programme (grant agreement No.~101041711), by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific
+Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by
+the Israel Science Foundation (grant number 2258/19), and by the Israel
+Science Foundation (ISF Grant 4101/25). Computational resources were
+provided in part by Google Cloud through its education credits program
+(credit 530550103).
+
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the details behind the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and
+has a management role at Convex Nexus Capital. These entities are included
+in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI GPT-6.1 (Codex) wrote the reduction and its proof, and an independent
+GPT-6.1 run checked it. Claude Opus 5.5 (Anthropic) set the problem,
+compared the sources and prepared the text. The author is responsible for
+the content of the paper.
+
+\section*{Data availability}
+No data were generated or analysed for this paper. Related material is at
+\url{https://github.com/yspennstate/derrida-retaux-moment-conjecture}.
+
+The paper is part of the Math Brain project, whose public repository is \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CDDHLS} X.~Chen, V.~Dagard, B.~Derrida, Y.~Hu, M.~Lifshits and Z.~Shi,
+\emph{The Derrida--Retaux conjecture on recursive models},
+Ann. Probab. 49 (2021), 637--670,
+\href{https://doi.org/10.1214/20-AOP1457}{doi:10.1214/20-AOP1457},
+arXiv:1907.01601.
+
+\bibitem{CDHLS} X.~Chen, B.~Derrida, Y.~Hu, M.~Lifshits and Z.~Shi,
+\emph{A max-type recursive model: some properties and open questions},
+in: Sojourns in Probability Theory and Statistical Physics~III,
+Springer Proceedings in Mathematics \& Statistics 300,
+Springer, Singapore, 2019, 166--186,
+\href{https://doi.org/10.1007/978-981-15-0302-3_6}{doi:10.1007/978-981-15-0302-3\_6}.
+Conjecture and page references are to arXiv:1705.04787v2, 26 June 2019.
+
+\bibitem{CHSpre} X.~Chen, Y.~Hu and Z.~Shi,
+\emph{The sustainability probability for the critical Derrida--Retaux model},
+arXiv:2108.05610v1, 2021.
+
+\bibitem{CHS} X.~Chen, Y.~Hu and Z.~Shi,
+\emph{The sustainability probability for the critical Derrida--Retaux model},
+Probab. Theory Related Fields 182 (2022), 641--684,
+\href{https://doi.org/10.1007/s00440-021-01091-z}{doi:10.1007/s00440-021-01091-z}.
+
+\bibitem{CS} X.~Chen and Z.~Shi,
+\emph{The stable Derrida--Retaux system at criticality},
+in: In and Out of Equilibrium~3: Celebrating Vladas Sidoravicius,
+Progress in Probability 77, Birkh\"auser, Cham, 2021, 239--264,
+\href{https://doi.org/10.1007/978-3-030-60754-8_12}{doi:10.1007/978-3-030-60754-8\_12},
+arXiv:2006.06140.
+
+\bibitem{CEGM} P.~Collet, J.-P.~Eckmann, V.~Glaser and A.~Martin,
+\emph{Study of the iterations of a mapping associated to a spin glass model},
+Comm. Math. Phys. 94 (1984), 353--370,
+\href{https://doi.org/10.1007/BF01224830}{doi:10.1007/BF01224830}.
+
+\bibitem{DR} B.~Derrida and M.~Retaux,
+\emph{The depinning transition in presence of disorder: a toy model},
+J. Stat. Phys. 156 (2014), 268--290,
+\href{https://doi.org/10.1007/s10955-014-1006-y}{doi:10.1007/s10955-014-1006-y},
+arXiv:1401.6919.
+
+\bibitem{HMP} Y.~Hu, B.~Mallein and M.~Pain,
+\emph{An exactly solvable continuous-time Derrida--Retaux model},
+Comm. Math. Phys. 375 (2020), 605--651,
+\href{https://doi.org/10.1007/s00220-019-03465-w}{doi:10.1007/s00220-019-03465-w},
+arXiv:1811.08749.
+
+\bibitem{Sparse} Y.~Shmalo,
+\emph{Critical Derrida--Retaux recursions with a different survival constant},
+November 2026,
+\url{https://github.com/yspennstate/derrida-retaux-survival-constant}.
+
+\bibitem{Heavy} Y.~Shmalo,
+\emph{The survival probability of a heavy-tailed critical Derrida--Retaux system},
+Zenodo, 11 November 2026,
+\href{https://doi.org/10.5281/zenodo.24139608}{doi:10.5281/zenodo.24139608}.
+Related material: \url{https://github.com/yspennstate/derrida-retaux-critical-survival}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+\end{document}
