@@ -1,5 +1,7 @@
 # Survival and moments in critical Derrida-Retaux recursions
 
+Zenodo: [doi:10.5281/zenodo.24199729](https://doi.org/10.5281/zenodo.24199729) (all versions).
+
 Yitzchak Shmalo, The Hebrew University of Jerusalem.
 
 The Derrida-Retaux recursion X_{n+1} = (X_n^(1) + ... + X_n^(m) - 1)^+ with
