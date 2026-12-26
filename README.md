@@ -21,5 +21,5 @@ asymptotics fail for every positive order under criticality alone. The
 version with a finite third tilted moment, E[X_0^3 m^{X_0}] < infinity,
 remains open.
 
-- `main.pdf` - the paper (10 pages)
+- [`main.pdf`](main.pdf) - the paper (10 pages)
 - `main.tex` - LaTeX source (amsart)
